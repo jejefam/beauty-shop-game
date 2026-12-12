@@ -616,3 +616,59 @@ button { color: inherit; }
   .floor { height: 40px; } .floor.now { height: 58px; }
   .map-box { padding: 16px 14px 14px; }
 }
+
+/* ================= 키 작은 폰 화면 맞춤 (사파리 주소창 포함 높이 약 570px) ================= */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+/* 회식: 상사 → 말풍선 → 입력창을 위에서 아래로 차례대로 (겹치지 않게) */
+#answer { min-width: 0; }
+#btn-answer { flex-shrink: 0; white-space: nowrap; }
+@media (max-width: 760px) {
+  .dinner-sign { margin-top: 6px; }
+  .dinner-body { display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 0 8px; }
+  .coworker { position: relative; left: auto; top: auto; transform: none; flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; }
+  .cw-face { flex: 1; min-height: 0; display: flex; align-items: flex-end; justify-content: center; }
+  .cw-img { width: auto; height: 100%; max-height: 190px; max-width: 70vw; }
+  .mood-wrap { margin-bottom: 4px; }
+  .cw-name { margin-top: 2px; font-size: 16px; }
+  .cw-bubble { position: static; transform: none; flex-shrink: 0; font-size: 18px; padding: 10px 14px; }
+  .answer-row { width: 94vw; gap: 8px; }
+  #btn-answer { padding: 10px 16px; }
+}
+
+/* 계급지도: 8층이 화면 높이 안에 다 들어오게 */
+.map-box { display: flex; flex-direction: column; max-height: calc(100dvh - 20px); overflow: hidden; }
+.floors { flex: 1 1 auto; min-height: 0; }
+.floor { height: auto; flex: 1 1 0; min-height: 26px; max-height: 46px; }
+.floor.now { height: auto; flex: 1.6 1 0; min-height: 44px; max-height: 64px; }
+.fl-me { height: calc(100% - 4px); width: 46px; bottom: 2px; animation: none; }
+.fl-me img { object-position: bottom center; }
+#btn-map-next { flex-shrink: 0; }
+@media (max-height: 700px) {
+  .map-box { padding: 12px 12px 10px; }
+  .map-box .card-kicker { font-size: 11px; margin-bottom: 0; }
+  .map-title { font-size: 19px; margin: 0 0 8px; }
+  .floors { gap: 4px; }
+  .fl-name { font-size: 16px; } .floor.now .fl-name { font-size: 19px; }
+  .fl-no, .fl-day { font-size: 12px; }
+  .map-msg { font-size: 14px; margin: 8px 0; }
+  #btn-map-next { font-size: 17px; padding: 10px 16px; }
+  /* 다른 카드들도 조금 줄이기 */
+  .day-card { padding: 18px 16px; }
+  .dc-day b { font-size: 44px; } .dc-text { font-size: 15px; line-height: 1.55; margin-bottom: 12px; }
+  .rank-box { padding: 14px 12px 12px; } .rank-box h2 { font-size: 24px; }
+  .promo-card { padding: 22px 18px 18px; } .promo-card h2 { font-size: 28px; margin: 2px 0 8px; }
+}
+/* 키 작은 폰: 매장 매대 그림이 너무 작아지지 않게 */
+@media (max-width: 760px) and (max-height: 700px) {
+  .topbar { height: 46px; font-size: 17px; }
+  .shop-body { gap: 8px; padding: 8px 8px 10px; }
+  .counter { gap: 8px; }
+  .cust-bubble { font-size: 17px; line-height: 1.35; padding: 8px 12px; min-height: calc(3 * 1.35em + 18px); }
+  .cust-tag { font-size: 13px; } .hearts { font-size: 17px; }
+  .staff { width: 96px; } .staff-bubble { font-size: 13px; padding: 5px 7px; } .staff-name { font-size: 12px; }
+  .stands { flex-basis: 44%; gap: 4px; padding: 6px; }
+  .stand { padding: 2px; gap: 2px; }
+  .stand-name { font-size: 14px; padding: 0 6px; }
+  .stand.soon .stand-name { font-size: 12px; }
+}
