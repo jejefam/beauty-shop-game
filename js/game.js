@@ -291,7 +291,9 @@
     }
     const hello = pick(type.hello);
     const tail = type.id === 'mean' ? ' 빨리요.' : '';
-    return { product: p, brand: target.brand, brandRule, text: `${hello}${pick(p.descs)}. ${brandText}${tail}` };
+    const desc = pick(p.descs);
+    const end = /[?!.~]$/.test(desc) ? ' ' : '. ';
+    return { product: p, brand: target.brand, brandRule, text: `${hello}${desc}${end}${brandText}${tail}` };
   }
 
   function spawnCustomer() {
