@@ -19,14 +19,25 @@
       <div class="logo">재인브영</div>
       <div class="tb-line"></div>
       <p class="sub">화장품 가게 신입사원 이야기</p>
-      <div class="label">지원자 사진을 골라 주세요</div>
-      <div class="gender-pick">
-        <button class="g-btn active" data-g="f"><img src="assets/staff/cut/staff_f.png" alt=""><span>여자</span></button>
-        <button class="g-btn" data-g="m"><img src="assets/staff/cut/staff_m.png" alt=""><span>남자</span></button>
+      <div id="pane-continue" class="pane" hidden>
+        <div class="cont-card">
+          <img id="cont-img" alt="">
+          <div><div class="cont-rank" id="cont-rank"></div><div class="cont-name" id="cont-name"></div><div class="cont-day" id="cont-day"></div></div>
+        </div>
+        <button id="btn-continue" class="btn big">이어서 출근하기 →</button>
+        <div class="row2"><button id="btn-new" class="btn small">새로 하기</button><button class="btn small btn-rank">🏆 랭킹</button></div>
       </div>
-      <label for="name-input">지원자 이름</label>
-      <input id="name-input" maxlength="8" placeholder="예: 김민지" autocomplete="off">
-      <button id="btn-start" class="btn big">면접 보러 가기 →</button>
+      <div id="pane-new" class="pane">
+        <div class="label">지원자 사진을 골라 주세요</div>
+        <div class="gender-pick">
+          <button class="g-btn active" data-g="f"><img src="assets/staff/cut/staff_f.png" alt=""><span>여자</span></button>
+          <button class="g-btn" data-g="m"><img src="assets/staff/cut/staff_m.png" alt=""><span>남자</span></button>
+        </div>
+        <label for="name-input">지원자 이름 <small>(랭킹에 올라가요 · 별명 추천)</small></label>
+        <input id="name-input" maxlength="10" placeholder="예: 반짝이" autocomplete="off">
+        <button id="btn-start" class="btn big">면접 보러 가기 →</button>
+        <button class="btn small btn-rank only-rank">🏆 랭킹 보기</button>
+      </div>
       <p class="maker">만든이 차재재꼬오</p>
     </div>
   </section>
@@ -69,7 +80,8 @@
   <!-- 1장. 가게 -->
   <section id="scr-shop" class="screen">
     <header class="topbar">
-      <div class="tb-item tb-time">⏰ <span id="timer">5:00</span></div>
+      <div class="tb-item tb-day">D<b id="tb-day">1</b></div>
+      <div class="tb-item tb-time"><span class="lb-long">⏰ </span><span id="timer">3:00</span></div>
       <div class="tb-item"><span class="lb-long">도와준 손님</span><span class="lb-short">응대</span> <b id="helped">0</b></div>
       <div class="tb-item angry-tb"><span class="lb-long">화난 손님</span><span class="lb-short">화남</span> <b id="angry">0</b>/5</div>
     </header>
@@ -81,6 +93,7 @@
           <div id="customer" class="customer hidden">
             <div id="cust-face" class="cust-face"></div>
             <div class="cust-meta"><span id="cust-tag" class="cust-tag"></span><span id="cust-hearts" class="hearts"></span></div>
+            <div class="patience"><i id="patience-fill"></i></div>
           </div>
           <div class="staff">
             <div id="staff-bubble" class="bubble staff-bubble">필요한 거 있으시면 말씀해주세요~</div>
@@ -98,16 +111,18 @@
       <div class="pop-box" role="dialog">
         <div class="pop-head"><h3 id="pop-title"></h3><button id="pop-close" class="pop-close" aria-label="닫기">✕</button></div>
         <div id="pop-req" class="pop-req"></div>
+        <div class="patience pop-pat"><i id="pop-pat-fill"></i></div>
         <div id="pop-grid" class="pop-grid"></div>
       </div>
     </div>
 
     <div id="shop-intro" class="overlay">
-      <div class="overlay-box">
-        <h2>첫 출근!</h2>
-        <p>손님 말을 잘 듣고 <b>매대를 눌러</b> 원하는 화장품을 골라 주세요.</p>
-        <p>잘못 고르면 손님의 ❤️가 줄어들어요.<br>❤️가 다 없어지면 손님이 화나서 나가요.</p>
-        <p>화난 손님이 <b>5명</b>이 되면 게임 오버!<br><b>5분</b>을 버티면 퇴근이에요.</p>
+      <div class="overlay-box day-card">
+        <div class="card-kicker">재인브영 · 근무 일지</div>
+        <div class="dc-day">DAY <b id="dc-day">1</b></div>
+        <div class="dc-rank" id="dc-rank">사원</div>
+        <div class="tb-line"></div>
+        <div id="dc-text" class="dc-text"></div>
         <button id="btn-shop-go" class="btn big">영업 시작</button>
       </div>
     </div>
@@ -116,7 +131,7 @@
   <!-- 성적표 -->
   <section id="scr-report" class="screen">
     <div class="card">
-      <div class="card-kicker">재인브영 · 일일 근무 보고</div><h2>오늘의 성적표</h2>
+      <div class="card-kicker">재인브영 · 일일 근무 보고</div><h2><span id="rp-day"></span> 성적표</h2>
       <div class="rp-stats"><div><small>응대 완료</small><b id="rp-helped"></b><span>명</span></div><div><small>화난 손님</small><b id="rp-angry"></b><span>명</span></div></div>
       <div id="rp-result" class="rp-result"></div>
       <button id="btn-roulette" class="btn big">퇴근하기 🎡</button>
@@ -168,7 +183,57 @@
       <div id="end-emoji" class="end-emoji"></div>
       <h2 id="end-title"></h2>
       <p id="end-text"></p>
-      <button id="btn-again" class="btn big">다시 하기</button>
+      <button id="btn-end-main" class="btn big">다음</button>
+      <button id="btn-end-sub" class="btn small" hidden>처음 화면</button>
+    </div>
+  </section>
+
+
+  <!-- 계급지도: 본사 엘리베이터 -->
+  <section id="scr-map" class="screen">
+    <div class="map-box">
+      <div class="card-kicker">재인브영 본사 · 계급지도</div>
+      <h2 class="map-title"><span class="pname"></span>님의 엘리베이터</h2>
+      <ol id="floors" class="floors"></ol>
+      <p id="map-msg" class="map-msg"></p>
+      <button id="btn-map-next" class="btn big">다음 날 출근하기 →</button>
+    </div>
+    <div id="promo" class="promo">
+      <div class="promo-card">
+        <div class="card-kicker">재인브영 · 인사 발령</div>
+        <h2>임 명 장</h2>
+        <p class="promo-who"><span class="pname"></span> 님</p>
+        <p class="promo-main">위 사람을 <b id="promo-rank"></b>(으)로 임명합니다.</p>
+        <p class="promo-sub">DAY <span id="promo-day"></span> · 재인브영 대표이사 <span class="seal">印</span></p>
+        <button id="btn-promo-ok" class="btn">감사합니다!</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 졸업 엔딩: 잡지 표지 -->
+  <section id="scr-grad" class="screen">
+    <div class="cover">
+      <img id="cover-img" class="cover-img" alt="">
+      <div class="cover-mast">GLOW HOUR</div>
+      <div class="cover-issue">SPECIAL ISSUE · 올해의 뷰티 리더</div>
+      <div class="cover-lines">
+        <div class="cover-big">앞치마에서<br>세계 무대로</div>
+        <div class="cover-who"><span class="pname"></span> · 재인브영 사장</div>
+        <div class="cover-small">신입사원으로 들어와 365일 만에 사장이 된 최고의 샐러리맨</div>
+      </div>
+    </div>
+    <div class="grad-btns"><button class="btn btn-rank">🏆 랭킹 보기</button><button id="btn-grad-again" class="btn small">처음부터 다시</button></div>
+  </section>
+
+  <!-- 랭킹표 -->
+  <section id="scr-rank" class="screen">
+    <div class="rank-box">
+      <div class="card-kicker">재인브영 · 명예의 전당</div>
+      <h2>진급 랭킹</h2>
+      <p class="rank-src" id="rank-src">불러오는 중...</p>
+      <div class="rank-head"><span>순위</span><span>이름</span><span>최고</span><span>직급</span></div>
+      <ol id="rank-list" class="rank-list"></ol>
+      <button id="btn-rank-back" class="btn">돌아가기</button>
     </div>
   </section>
 
@@ -176,6 +241,7 @@
 <button id="btn-sound" class="btn-sound" aria-label="소리 켜기/끄기">🔊</button>
 <script src="js/music.js"></script>
 <script src="js/data.js"></script>
+<script src="js/rank.js"></script>
 <script src="js/game.js"></script>
 </body>
 </html>
