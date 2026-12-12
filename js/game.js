@@ -2,7 +2,7 @@
 (() => {
   // ?fast 를 주소 뒤에 붙이면 영업시간 30초 (테스트용)
   const FAST = new URLSearchParams(location.search).has('fast');
-  const SHOP_SECONDS = FAST ? 30 : 180; // 하루 업무 3분
+  const SHOP_SECONDS = FAST ? 30 : 120; // 하루 업무 2분
   const MAX_ANGRY = 5;
   const BAD_DAY_ANGRY = 3;
   const DINNER_GOAL = 70;
@@ -265,7 +265,7 @@
     $('#tb-day').textContent = state.day;
     $('#dc-day').textContent = state.day;
     const rk = rankOf(state.day);
-    $('#dc-rank').textContent = `${RANKS[rk].name} · 근무 3분`;
+    $('#dc-rank').textContent = `${RANKS[rk].name} · 근무 ${Math.round(SHOP_SECONDS / 60)}분`;
     const next = RANKS[rk + 1];
     let txt = state.day === 1
       ? '손님 말을 잘 듣고 <b>매대를 눌러</b> 원하는 화장품을 골라 주세요.<br>손님 ❤️는 <b>10초마다 하나씩</b>, 잘못 고르면 또 하나 줄어요.<br>화난 손님이 <b>5명</b>이면 그날 다시!'
