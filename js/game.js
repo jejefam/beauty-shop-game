@@ -6,6 +6,7 @@
   const MAX_ANGRY = 5;
   const BAD_DAY_ANGRY = 3;
   const DINNER_GOAL = 70;
+  const DINNER_MAX_SLIPS = 2; // 회식 말실수 2번이면 게임 오버
 
   const $ = (s) => document.querySelector(s);
   const $$ = (s) => document.querySelectorAll(s);
@@ -185,23 +186,27 @@
   $('#btn-work').addEventListener('click', startShop);
 
   // ---------- 1장. 가게 ----------
-  // 매대 6개: 앞의 3개는 상품 매대, 뒤의 3개는 준비 중 (나중에 채울 자리)
-  const SOON_STANDS = ['soon1', 'soon2', 'soon3'];
+  // 매대 8개: 직급이 오를 때마다 하나씩 열린다 (사원 2개 → 이사 8개)
+  const openCats = () => CATEGORIES.filter((c) => c.rank <= rankOf(state.day));
   function buildShelf() {
+    const open = openCats();
     const items = [];
     for (const p of PRODUCTS) {
+      if (!open.some((c) => c.id === p.cat)) continue;
       const count = 2 + rand(2); // 2~3개 브랜드
       for (const b of shuffle(BRANDS).slice(0, count)) items.push({ product: p, brand: b });
     }
     state.shelfItems = items;
     state.catButtons = {};
 
-    // 카테고리별 상품 버튼 (팝업에서 보여 줌, 한 판 동안 순서 고정)
-    for (const cat of CATEGORIES) {
-      state.catButtons[cat.id] = shuffle(items.filter((i) => i.product.cat === cat.id)).map((it) => {
+    // 카테고리별 상품 버튼 (팝업에서 보여 줌). 같은 상품의 브랜드끼리 붙여서 놓는다
+    for (const cat of open) {
+      const order = shuffle(PRODUCTS.filter((p) => p.cat === cat.id)).map((p) => p.id);
+      const mine = items.filter((i) => i.product.cat === cat.id).sort((a, b) => order.indexOf(a.product.id) - order.indexOf(b.product.id));
+      state.catButtons[cat.id] = mine.map((it) => {
         const btn = document.createElement('button');
         btn.className = 'item';
-        btn.innerHTML = `<img class="prod-img" alt=""><div class="bottle shape-${it.product.id}" hidden><span class="animal"></span></div><div class="brand"></div><div class="pname-sm"></div>`;
+        btn.innerHTML = `<img class="prod-img" alt="" loading="lazy"><div class="bottle shape-${it.product.id}" hidden><span class="animal"></span></div><div class="brand"></div><div class="pname-sm"></div>`;
         const bottle = btn.querySelector('.bottle');
         bottle.style.background = it.brand.color;
         if (it.brand.dark) bottle.classList.add('dark');
@@ -220,15 +225,17 @@
 
     const stands = $('#stands');
     stands.innerHTML = '';
-    const list = [...CATEGORIES.map((c) => ({ ...c, soon: false })), ...SOON_STANDS.map((img) => ({ id: img, name: '준비 중', img, soon: true }))];
-    for (const st of list) {
+    const my = rankOf(state.day);
+    for (const st of CATEGORIES) {
+      const locked = st.rank > my;
       const btn = document.createElement('button');
-      btn.className = 'stand' + (st.soon ? ' soon' : '');
-      btn.innerHTML = `<span class="stand-pic"><img alt="" src="assets/stands/${st.img}.png"></span><span class="stand-name"></span>`;
+      btn.className = 'stand' + (locked ? ' locked' : '');
+      btn.setAttribute('aria-label', locked ? `${st.name} 매대, ${RANKS[st.rank].name} 진급 시 오픈` : `${st.name} 매대`);
+      btn.innerHTML = `<span class="stand-pic"><img alt="" src="assets/stands/${locked ? 'soon' + (1 + (st.rank % 3)) : st.img}.png">${locked ? '<i class="lock">🔒</i>' : ''}</span><span class="stand-name"></span>${locked ? `<span class="stand-open">${RANKS[st.rank].name} 때 오픈</span>` : ''}`;
       btn.querySelector('img').onerror = function () { this.remove(); };
-      btn.querySelector('.stand-name').textContent = st.name;
+      btn.querySelector('.stand-name').textContent = st.short;
       btn.addEventListener('click', () => {
-        if (st.soon) { staffSay('그 매대는 아직 준비 중이에요!'); btn.classList.remove('shake'); void btn.offsetWidth; btn.classList.add('shake'); return; }
+        if (locked) { staffSay(`${st.name} 매대는 DAY ${RANKS[st.rank].day} · ${RANKS[st.rank].name} 진급 때 열려요!`); btn.classList.remove('shake'); void btn.offsetWidth; btn.classList.add('shake'); return; }
         openStand(st);
       });
       stands.appendChild(btn);
@@ -293,9 +300,25 @@
   function updateTopbar() {
     const t = Math.max(0, state.timeLeft);
     $('#timer').textContent = `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`;
-    $('#timer').parentElement.classList.toggle('hurry', t <= 30);
+    $('#timer').closest('.tb-item').classList.toggle('hurry', t <= 30);
     $('#helped').textContent = state.helped;
     $('#angry').textContent = state.angry;
+    updateClock();
+  }
+
+  // 매장 시계와 창밖 시간대: 근무 시간을 오전 10:00 ~ 오후 10:00 로 펼친다
+  function updateClock() {
+    const pass = 1 - Math.max(0, state.timeLeft) / SHOP_SECONDS;
+    const mins = 10 * 60 + Math.round((pass * 12 * 60) / 10) * 10;
+    const h = Math.floor(mins / 60), m = mins % 60;
+    const h12 = h > 12 ? h - 12 : h;
+    $('#clock').textContent = `${h < 12 ? '오전' : '오후'} ${h12}:${String(m).padStart(2, '0')}`;
+    const phase = h < 12 ? 'morning' : h < 19 ? 'noon' : 'night';
+    const shop = $('#scr-shop');
+    if (shop.dataset.phase !== phase) {
+      shop.dataset.phase = phase;
+      $$('.shop-bg').forEach((el) => el.classList.toggle('on', el.dataset.t === phase));
+    }
   }
 
   function staffSay(text) {
@@ -345,7 +368,7 @@
   }
 
   function makeRequest(type) {
-    const target = pick(state.shelfItems);
+    const target = pick(state.shelfItems); // 열린 매대 상품만 들어 있다
     const p = target.product;
     const sameType = state.shelfItems.filter((i) => i.product.id === p.id);
     const r = Math.random();
@@ -568,6 +591,8 @@
     Music.play('dinner');
     const bad = state.angry >= BAD_DAY_ANGRY;
     state.mood = bad ? 15 : 30;
+    state.slips = 0; // 말실수 (기분이 떨어진 대답) 2번이면 게임 오버
+    updateSlips();
     state.coworker = pickBoss();
     state.lines = shuffle(DINNER_LINES);
     // 첫 대사는 항상 "오늘 손님들 불만이..." 로 시작
@@ -673,6 +698,18 @@
     if (habits && Math.random() < 0.4) reaction = `${pick(habits)} ${reaction}`;
     $('#cw-bubble').textContent = reaction;
 
+    if (delta < 0) {
+      state.slips++;
+      updateSlips();
+      if (state.slips >= DINNER_MAX_SLIPS) {
+        later(() => {
+          $('#cw-bubble').textContent = fill('{name}님, 말을 그렇게밖에 못 해요? 내일 사장님께 다 보고할 거예요!');
+          later(dinnerOver, 2200);
+        }, 1600);
+        return;
+      }
+    }
+
     if (state.mood >= DINNER_GOAL) {
       later(() => {
         $('#cw-bubble').textContent = fill('흠... {name}님 생각보다 괜찮네요. 오늘은 이만 들어가 보세요.');
@@ -682,6 +719,15 @@
     }
     state.lineIdx++;
     later(nextLine, 2000);
+  }
+  function updateSlips() {
+    $('#slips').textContent = '❌'.repeat(state.slips) + '⚪'.repeat(Math.max(0, DINNER_MAX_SLIPS - state.slips));
+  }
+  function dinnerOver() {
+    state.fails++; state.dayFails++;
+    save();
+    showEnd('🍶', `DAY ${state.day} 게임 오버`, `회식에서 말실수를 ${DINNER_MAX_SLIPS}번이나 했어요...\n${state.coworker.name}의 기분이 완전히 상했어요.\n\n괜찮아요, 진급 기록은 그대로! 이날을 다시 해 봐요.`,
+      `DAY ${state.day} 다시 도전`, startShop, '처음 화면', goTitle);
   }
   $('#btn-answer').addEventListener('click', submitAnswer);
   $('#answer').addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.isComposing) submitAnswer(); });
@@ -754,6 +800,8 @@
         sfx.tone(880, 0.25, 0.3); sfx.tone(1320, 0.5, 0.25, 0.18);
         $('#promo-rank').textContent = RANKS[after].name;
         $('#promo-day').textContent = state.day;
+        const newCat = CATEGORIES.find((c) => c.rank === after);
+        $('#promo-open').textContent = newCat ? `🎁 ${newCat.name} 매대 오픈!` : '';
         if (!state.graduated) later(() => $('#promo').classList.add('on'), 700);
       } else {
         const bar = $('.floor.now .fl-bar i');
@@ -817,4 +865,5 @@
   if (qs.has('day')) state.day = Math.max(1, Math.min(LAST_DAY - 1, +qs.get('day') || 1));
   if (qs.has('dinner')) { state.name = '테스트'; setNames(); startDinner(); }
   if (qs.has('map')) { state.name = '테스트'; setNames(); finishDay(); }
+  if (qs.has('shop')) { state.name = '테스트'; setNames(); startShop(); }
 })();

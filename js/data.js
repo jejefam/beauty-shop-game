@@ -16,13 +16,13 @@ const BRANDS = [
   { name: '4CE',      color: '#f4a261', colorName: '주황색' },
 ];
 
-// 화장품 15종: 대표 동물과 손님이 하는 설명
+// 화장품 80종 (아래 PRODUCTS.push 포함): 대표 동물과 손님이 하는 설명
 const PRODUCTS = [
   { id: 'moist', name: '수분크림', cat: 'skin', animal: '🐧', descs: [
     '요즘 피부가 너무 건조해서 촉촉하게 해 주는 크림 찾아요',
     '얼굴이 땅기는데 보습 잘 되는 크림 있어요?',
     '물을 듬뿍 머금은 듯한 크림이요' ] },
-  { id: 'sun', name: '선크림', cat: 'skin', animal: '🦁', descs: [
+  { id: 'sun', name: '선크림', cat: 'body', animal: '🦁', descs: [
     '내일 바다 가는데 햇빛 막아 주는 거요',
     '자외선 차단 되는 거 주세요',
     '얼굴 타지 않게 바르는 거 있어요?' ] },
@@ -38,15 +38,15 @@ const PRODUCTS = [
     '얼굴에 붙이고 15분 있는 거요',
     '자기 전에 붙이는 시트 팩 주세요',
     '얼굴에 착 붙이는 촉촉한 종이 같은 거요' ] },
-  { id: 'foam', name: '클렌징폼', cat: 'skin', animal: '🐑', descs: [
+  { id: 'foam', name: '클렌징폼', cat: 'cleansing', animal: '🐑', descs: [
     '세수할 때 거품 내서 쓰는 거요',
     '얼굴 깨끗하게 씻는 폼 주세요',
     '뽀득뽀득하게 세안하는 거요' ] },
-  { id: 'lipstick', name: '립스틱', cat: 'make', animal: '🦩', descs: [
+  { id: 'lipstick', name: '립스틱', cat: 'lipeye', animal: '🦩', descs: [
     '입술을 진하게 빨갛게 칠하는 거요',
     '입술 색을 확 바꿔 주는 거 주세요',
     '데이트 가는데 입술에 색 칠하는 거요' ] },
-  { id: 'lipbalm', name: '립밤', cat: 'make', animal: '🐻', descs: [
+  { id: 'lipbalm', name: '립밤', cat: 'lipeye', animal: '🐻', descs: [
     '입술이 다 터서 촉촉하게 해 주는 거요',
     '입술 보습하는 거 주세요',
     '색 없이 입술 갈라지는 거 막아 주는 거요' ] },
@@ -54,11 +54,11 @@ const PRODUCTS = [
     '퍼프로 톡톡 두드려서 피부 화장하는 거요',
     '동그란 통에 퍼프 들어 있는 파운데이션이요',
     '피부 톤을 고르게 해 주는 톡톡 화장품이요' ] },
-  { id: 'shadow', name: '아이섀도', cat: 'make', animal: '🦚', descs: [
+  { id: 'shadow', name: '아이섀도', cat: 'lipeye', animal: '🦚', descs: [
     '눈두덩이에 반짝이 바르는 거요',
     '눈에 색깔 칠하는 팔레트 주세요',
     '눈 화장할 때 색 넣는 거요' ] },
-  { id: 'mascara', name: '마스카라', cat: 'make', animal: '🦒', descs: [
+  { id: 'mascara', name: '마스카라', cat: 'lipeye', animal: '🦒', descs: [
     '속눈썹 길고 진하게 만드는 거요',
     '속눈썹에 바르는 까만 솔 있어요?',
     '속눈썹을 위로 올려 주는 거요' ] },
@@ -66,24 +66,303 @@ const PRODUCTS = [
     '볼을 발그레하게 만드는 거요',
     '볼터치 하는 거 주세요',
     '얼굴이 생기 있어 보이게 볼에 바르는 거요' ] },
-  { id: 'hand', name: '핸드크림', cat: 'etc', animal: '🦦', descs: [
+  { id: 'hand', name: '핸드크림', cat: 'body', animal: '🦦', descs: [
     '손이 너무 거칠어서 바르는 크림이요',
     '손 보습하는 거 주세요',
     '설거지하고 손에 바르는 거요' ] },
-  { id: 'perfume', name: '향수', cat: 'etc', animal: '🦊', descs: [
+  { id: 'perfume', name: '향수', cat: 'scent', animal: '🦊', descs: [
     '좋은 냄새 나게 뿌리는 거요',
     '칙칙 뿌리는 향기 나는 거 주세요',
     '선물하려고요, 향기 좋은 거요' ] },
-  { id: 'patch', name: '여드름 패치', cat: 'etc', animal: '🦔', descs: [
+  { id: 'patch', name: '여드름 패치', cat: 'health', animal: '🦔', descs: [
     '뾰루지 났을 때 붙이는 동그란 스티커요',
     '여드름 가리는 패치 주세요',
     '얼굴에 난 트러블에 붙이는 거요' ] },
 ];
 
+// 2차 확장: 매대 8개 · 상품 80종 (신규 65종)
+PRODUCTS.push(
+  // 스킨케어
+  { id: 'lotion', name: '로션', cat: 'skin', animal: '🐴', descs: [
+    '토너 바르고 그다음에 바르는 묽은 크림이요',
+    '세수하고 얼굴에 쓱 펴 바르는 하얀 로션이요',
+    '크림보다 가볍게 바르는 보습제 있어요?' ] },
+  { id: 'mist', name: '미스트', cat: 'skin', animal: '🐋', descs: [
+    '얼굴에 칙칙 뿌리는 물 같은 거요',
+    '건조할 때 화장 위에도 뿌리는 스프레이요',
+    '수업 중에 얼굴이 땅길 때 뿌리는 거요' ] },
+  { id: 'tonerpad', name: '토너패드', cat: 'skin', animal: '🐼', descs: [
+    '통 안에 젖은 동그란 솜이 들어 있는 거요',
+    '꺼내서 얼굴 닦기만 하면 되는 패드요',
+    '토너가 미리 묻어 있는 화장솜 같은 거요' ] },
+  { id: 'sleepmask', name: '수면팩', cat: 'skin', animal: '🐨', descs: [
+    '자기 전에 바르고 그냥 자는 팩이요',
+    '씻어 내지 않고 밤새 바르고 자는 크림 팩이요',
+    '아침에 일어나면 피부가 촉촉해지는 팩 주세요' ] },
+  { id: 'spatula', name: '스킨케어 주걱', cat: 'skin', animal: '🐝', descs: [
+    '크림 통에서 크림 떠내는 작은 주걱이요',
+    '손가락 안 넣고 크림 덜어 쓰는 도구요',
+    '위생적으로 크림 뜨는 미니 스푼 있어요?' ] },
+  { id: 'aloe', name: '알로에젤', cat: 'skin', animal: '🐢', descs: [
+    '햇볕에 탄 피부에 바르는 시원한 초록 젤이요',
+    '열 오른 피부 진정시키는 젤 주세요',
+    '말랑말랑 시원한 수딩젤이요' ] },
+  // 베이스 메이크업
+  { id: 'foundation', name: '파운데이션', cat: 'make', animal: '🦌', descs: [
+    '펌프로 짜서 얼굴 전체에 바르는 피부색 화장품이요',
+    '피부 톤을 고르게 덮어 주는 액체 화장품이요',
+    '화장할 때 맨 처음 피부에 까는 리퀴드요' ] },
+  { id: 'concealer', name: '컨실러', cat: 'make', animal: '🦡', descs: [
+    '다크서클이나 잡티만 콕 가리는 거요',
+    '작은 솔로 점이나 뾰루지 가리는 화장품이요',
+    '눈 밑 그늘 가리는 거 있어요?' ] },
+  { id: 'primer', name: '프라이머', cat: 'make', animal: '🦙', descs: [
+    '화장 전에 바르면 화장이 잘 먹게 해 주는 거요',
+    '모공을 매끈하게 메워 주는 베이스요',
+    '화장 오래 가게 밑에 바르는 거요' ] },
+  { id: 'powder', name: '파우더팩트', cat: 'make', animal: '🐥', descs: [
+    '얼굴 번들거릴 때 톡톡 두드리는 가루 팩트요',
+    '거울 달린 납작한 가루 화장품이요',
+    '화장 마무리할 때 보송하게 하는 파우더요' ] },
+  { id: 'sponge', name: '베이스 스펀지', cat: 'make', animal: '🦢', descs: [
+    '물방울 모양 화장 스펀지요',
+    '파운데이션 두드려 바르는 말랑한 거요',
+    '물에 적시면 커지는 화장용 스펀지 주세요' ] },
+  { id: 'highlighter', name: '하이라이터', cat: 'make', animal: '🪼', descs: [
+    '광대랑 콧등에 반짝이게 바르는 거요',
+    '얼굴에 빛나는 광을 주는 펄 화장품이요',
+    '물광처럼 반짝반짝하게 해 주는 거요' ] },
+  { id: 'shading', name: '쉐딩', cat: 'make', animal: '🐿️', descs: [
+    '얼굴 작아 보이게 갈색으로 그림자 넣는 거요',
+    '턱선이랑 코 옆에 어둡게 바르는 거요',
+    '얼굴 윤곽 살려 주는 갈색 가루요' ] },
+  { id: 'blotting', name: '기름종이', cat: 'make', animal: '🐙', descs: [
+    '얼굴 기름 닦아 내는 얇은 종이요',
+    '코에 기름 올라올 때 톡 누르는 종이 주세요',
+    '번들거림 없애는 종이 같은 거요' ] },
+  // 립 · 아이
+  { id: 'tint', name: '립틴트', cat: 'lipeye', animal: '🐞', descs: [
+    '물처럼 발려서 입술 색이 오래 가는 거요',
+    '먹어도 잘 안 지워지는 입술 물들이는 거요',
+    '입술에 콕 찍어 바르는 색깔 액체요' ] },
+  { id: 'gloss', name: '립글로스', cat: 'lipeye', animal: '🐠', descs: [
+    '입술을 반짝반짝 윤기 나게 하는 거요',
+    '말랑한 튜브에 든 반짝이 입술 화장품이요',
+    '입술이 촉촉하게 빛나 보이는 거 주세요' ] },
+  { id: 'liner', name: '아이라이너', cat: 'lipeye', animal: '🐈‍⬛', descs: [
+    '눈 꼬리에 까맣게 선 그리는 펜이요',
+    '눈매 또렷하게 선 긋는 거 주세요',
+    '고양이 눈처럼 꼬리 빼서 그리는 거요' ] },
+  { id: 'brow', name: '눈썹펜슬', cat: 'lipeye', animal: '🦫', descs: [
+    '눈썹 빈 곳 채워 그리는 연필이요',
+    '한쪽에 작은 솔 달린 눈썹 그리는 거요',
+    '눈썹 모양 예쁘게 그리는 펜슬 주세요' ] },
+  { id: 'curler', name: '뷰러', cat: 'lipeye', animal: '🐩', descs: [
+    '속눈썹을 집어서 위로 올려 주는 집게요',
+    '가위처럼 손가락 끼워서 속눈썹 컬 만드는 거요',
+    '마스카라 전에 속눈썹 올리는 도구요' ] },
+  { id: 'lipbrush', name: '립 브러시', cat: 'lipeye', animal: '🐫', descs: [
+    '립스틱 깔끔하게 펴 바르는 작은 붓이요',
+    '입술 라인 또렷하게 그리는 솔이요',
+    '뚜껑 열면 납작한 붓이 나오는 입술용 브러시요' ] },
+  // 클렌징
+  { id: 'cleanoil', name: '클렌징오일', cat: 'cleansing', animal: '🦭', descs: [
+    '진한 화장 녹여서 지우는 기름이요',
+    '마른 얼굴에 문질러서 화장 지우는 오일 주세요',
+    '펌프로 짜는 화장 지우는 기름이요' ] },
+  { id: 'cleanwater', name: '클렌징워터', cat: 'cleansing', animal: '🐸', descs: [
+    '화장솜에 적셔서 화장 닦아 내는 물이요',
+    '물 없이도 화장 지우는 투명한 물이요',
+    '간단하게 쓱 닦아서 지우는 클렌저요' ] },
+  { id: 'balm', name: '클렌징밤', cat: 'cleansing', animal: '🦛', descs: [
+    '셔벗처럼 생겨서 바르면 녹으면서 화장 지우는 거요',
+    '동그란 통에 든 고체 클렌저요',
+    '떠서 문지르면 오일로 변하는 거요' ] },
+  { id: 'remover', name: '립앤아이 리무버', cat: 'cleansing', animal: '🦦', descs: [
+    '눈 화장이랑 입술 화장만 지우는 거요',
+    '흔들어 쓰는 두 층으로 된 물이요',
+    '마스카라 잘 안 지워질 때 쓰는 거요' ] },
+  { id: 'cotton', name: '화장솜', cat: 'cleansing', animal: '🐭', descs: [
+    '네모난 하얀 솜 묶음이요',
+    '토너 묻혀 닦을 때 쓰는 솜 주세요',
+    '얼굴 닦는 부드러운 솜이요' ] },
+  { id: 'facesponge', name: '세안 스펀지', cat: 'cleansing', animal: '⭐', descs: [
+    '세수할 때 거품 내서 문지르는 스펀지요',
+    '얼굴 닦는 말랑한 스펀지 주세요',
+    '걸어 둘 수 있는 세수용 스펀지요' ] },
+  { id: 'nosepack', name: '코팩', cat: 'cleansing', animal: '🐘', descs: [
+    '코에 붙였다 떼면 블랙헤드 빠지는 거요',
+    '코에 붙이는 나비 모양 팩이요',
+    '코 모공 청소하는 스티커 주세요' ] },
+  { id: 'hairband', name: '세안 헤어밴드', cat: 'cleansing', animal: '🎀', descs: [
+    '세수할 때 앞머리 안 젖게 하는 머리띠요',
+    '리본 달린 폭신한 세안용 머리띠 주세요',
+    '화장할 때 머리 넘기는 넓은 밴드요' ] },
+  { id: 'facebrush', name: '세안 브러시', cat: 'cleansing', animal: '🫧', descs: [
+    '말랑한 실리콘 돌기로 얼굴 닦는 거요',
+    '손가락에 끼우고 모공 문지르는 세안 도구요',
+    '세수할 때 문지르는 실리콘 솔이요' ] },
+  // 선케어 · 바디
+  { id: 'sunstick', name: '선스틱', cat: 'body', animal: '☀️', descs: [
+    '손에 안 묻히고 문질러 바르는 고체 선크림이요',
+    '립밤처럼 돌려서 쓰는 자외선 차단제요',
+    '체육 시간 전에 쓱쓱 바르는 스틱이요' ] },
+  { id: 'sunspray', name: '선스프레이', cat: 'body', animal: '🐦', descs: [
+    '칙 뿌리는 자외선 차단제요',
+    '머리나 등에 뿌리는 햇빛 막는 스프레이요',
+    '화장 위에 덧뿌리는 선크림 있어요?' ] },
+  { id: 'bodylotion', name: '바디로션', cat: 'body', animal: '🐄', descs: [
+    '샤워하고 몸에 바르는 큰 로션이요',
+    '팔다리 건조할 때 바르는 거요',
+    '펌프 달린 큰 통 몸 보습제 주세요' ] },
+  { id: 'bodywash', name: '바디워시', cat: 'body', animal: '🦆', descs: [
+    '샤워할 때 몸 씻는 거품 비누요',
+    '향기 좋은 샤워젤 주세요',
+    '샤워볼에 짜서 쓰는 거요' ] },
+  { id: 'scrub', name: '바디스크럽', cat: 'body', animal: '🦞', descs: [
+    '알갱이로 몸 각질 벗기는 거요',
+    '설탕 알갱이 같은 게 든 몸 문지르는 거요',
+    '팔꿈치 거칠 때 문지르는 거 주세요' ] },
+  { id: 'footcream', name: '풋크림', cat: 'body', animal: '🐻‍❄️', descs: [
+    '발뒤꿈치 갈라졌을 때 바르는 크림이요',
+    '발에 바르는 보습 크림 주세요',
+    '딱딱한 발바닥 말랑하게 해 주는 거요' ] },
+  { id: 'soap', name: '바디 비누', cat: 'body', animal: '🧼', descs: [
+    '종이에 싸인 동그란 비누요',
+    '거품 내서 씻는 고체 비누 주세요',
+    '손이랑 몸 씻는 향기 나는 비누요' ] },
+  { id: 'bathbomb', name: '입욕제', cat: 'body', animal: '🐡', descs: [
+    '욕조에 넣으면 보글보글 녹는 공이요',
+    '목욕물 색깔 바꿔 주는 동그란 거요',
+    '거품 내면서 녹는 목욕 폭탄이요' ] },
+  // 헤어
+  { id: 'shampoo', name: '샴푸', cat: 'hair', animal: '🐯', descs: [
+    '머리 감을 때 거품 내는 거요',
+    '두피랑 머리카락 씻는 거 주세요',
+    '펌프 달린 머리 감는 세제요' ] },
+  { id: 'rinse', name: '린스', cat: 'hair', animal: '🦓', descs: [
+    '머리 감고 나서 부드럽게 하는 거요',
+    '머리카락 엉키지 않게 바르고 헹구는 거요',
+    '샴푸 다음에 쓰는 거 주세요' ] },
+  { id: 'treatment', name: '헤어 트리트먼트', cat: 'hair', animal: '🐂', descs: [
+    '상한 머리에 영양 주는 진한 크림이요',
+    '머리에 바르고 몇 분 기다렸다 헹구는 팩이요',
+    '푸석한 머리 회복하는 거 주세요' ] },
+  { id: 'hairoil', name: '헤어오일', cat: 'hair', animal: '🐆', descs: [
+    '머리끝에 바르는 윤기 나는 기름이요',
+    '부스스한 머리 차분하게 하는 오일이요',
+    '말린 머리에 몇 방울 바르는 거요' ] },
+  { id: 'hairspray', name: '헤어스프레이', cat: 'hair', animal: '🦜', descs: [
+    '머리 모양 고정하는 칙칙 스프레이요',
+    '앞머리 안 흐트러지게 뿌리는 거요',
+    '머리 딱딱하게 굳혀 주는 스프레이 주세요' ] },
+  { id: 'wax', name: '헤어왁스', cat: 'hair', animal: '🐓', descs: [
+    '머리 세울 때 손에 묻혀 바르는 거요',
+    '동그란 통에 든 머리 모양 잡는 왁스요',
+    '머리카락 삐죽삐죽 세우는 거 주세요' ] },
+  { id: 'scalpbrush', name: '두피 브러시', cat: 'hair', animal: '🦋', descs: [
+    '머리 감을 때 두피 문지르는 말랑한 솔이요',
+    '두피 마사지하는 실리콘 브러시요',
+    '샴푸할 때 손 대신 쓰는 도구요' ] },
+  { id: 'hairtie', name: '머리끈', cat: 'hair', animal: '🦎', descs: [
+    '머리 묶는 고무줄이요',
+    '포니테일 할 때 쓰는 끈 주세요',
+    '손목에 끼고 다니는 머리 묶는 거요' ] },
+  { id: 'roller', name: '헤어롤', cat: 'hair', animal: '🐛', descs: [
+    '앞머리 말아서 볼륨 넣는 거요',
+    '머리에 돌돌 말아 두는 통 모양 거요',
+    '앞머리 둥글게 만드는 구르프 주세요' ] },
+  { id: 'comb', name: '빗', cat: 'hair', animal: '🐟', descs: [
+    '엉킨 머리 푸는 거요',
+    '빗살이 넓은 머리 빗 주세요',
+    '젖은 머리 빗을 때 쓰는 거요' ] },
+  // 향기 · 네일
+  { id: 'bodymist', name: '바디미스트', cat: 'scent', animal: '🦄', descs: [
+    '향수보다 은은하게 몸에 뿌리는 거요',
+    '가볍게 칙칙 뿌리는 향기 나는 물이요',
+    '체육 끝나고 뿌리는 향기 스프레이요' ] },
+  { id: 'scentcard', name: '향기 카드', cat: 'scent', animal: '🐦', descs: [
+    '가방이나 옷장에 걸어 두는 향기 나는 카드요',
+    '리본 달린 종이 방향제요',
+    '차 안에 걸어 두는 향기 나는 거요' ] },
+  { id: 'diffuser', name: '디퓨저', cat: 'scent', animal: '🦥', descs: [
+    '나무 막대 꽂아 두면 방에 향기 퍼지는 거요',
+    '방에 두는 향기 병 주세요',
+    '스틱이 꽂혀 있는 방향제요' ] },
+  { id: 'clipper', name: '손톱깎이', cat: 'scent', animal: '✨', descs: [
+    '손톱 자르는 거요',
+    '똑똑 손톱 깎는 도구 주세요',
+    '길어진 손톱 정리하는 거요' ] },
+  { id: 'polish', name: '매니큐어', cat: 'scent', animal: '🦜', descs: [
+    '손톱에 색칠하는 거요',
+    '작은 병에 솔 달린 손톱 화장품이요',
+    '손톱을 예쁜 색으로 바르는 거 주세요' ] },
+  { id: 'nailremover', name: '네일 리무버', cat: 'scent', animal: '🦑', descs: [
+    '손톱에 바른 색 지우는 거요',
+    '매니큐어 지우는 물 주세요',
+    '펌프 눌러서 솜에 묻혀 쓰는 거요' ] },
+  { id: 'nailsticker', name: '네일 스티커', cat: 'scent', animal: '🪰', descs: [
+    '손톱에 붙이기만 하면 되는 스티커요',
+    '매니큐어 대신 붙이는 손톱 그림이요',
+    '손톱 모양 스티커 주세요' ] },
+  { id: 'nailfile', name: '네일 파일', cat: 'scent', animal: '🐊', descs: [
+    '손톱 끝을 갈아서 다듬는 거요',
+    '손톱 모양 둥글게 가는 줄 주세요',
+    '손톱 깎고 거친 데 문지르는 거요' ] },
+  { id: 'cuticle', name: '큐티클 오일', cat: 'scent', animal: '🦊', descs: [
+    '손톱 주변 거스러미에 바르는 기름이요',
+    '돌려서 쓰는 펜 모양 손톱 영양제요',
+    '손톱 뿌리 쪽 촉촉하게 하는 거요' ] },
+  // 건강 · 소품
+  { id: 'bandage', name: '밴드', cat: 'health', animal: '🐒', descs: [
+    '다쳤을 때 붙이는 거요',
+    '상처에 붙이는 반창고 주세요',
+    '종이에 베였는데 붙일 거 있어요?' ] },
+  { id: 'tissue', name: '휴대용 티슈', cat: 'health', animal: '🐆', descs: [
+    '가방에 넣고 다니는 작은 휴지요',
+    '한 장씩 뽑아 쓰는 납작한 휴지 주세요',
+    '주머니에 들어가는 티슈요' ] },
+  { id: 'sanitizer', name: '손소독제', cat: 'health', animal: '🐒', descs: [
+    '물 없이 손 닦는 젤이요',
+    '가방에 거는 손 소독하는 거 주세요',
+    '밥 먹기 전에 손에 바르는 소독 젤이요' ] },
+  { id: 'mirror', name: '손거울', cat: 'health', animal: '🪞', descs: [
+    '손잡이 달린 작은 거울이요',
+    '얼굴 비춰 보는 휴대용 거울 주세요',
+    '화장 고칠 때 들고 보는 거요' ] },
+  { id: 'puff', name: '화장 퍼프', cat: 'health', animal: '🐿️', descs: [
+    '손가락 끼우고 톡톡 두드리는 화장 솜이요',
+    '쿠션 바를 때 쓰는 새 퍼프 주세요',
+    '세모난 부드러운 화장 도구요' ] },
+  { id: 'brush', name: '메이크업 브러시', cat: 'health', animal: '🖌️', descs: [
+    '가루 화장품 바르는 큰 붓이요',
+    '복슬복슬한 화장 붓 주세요',
+    '블러셔 바를 때 쓰는 솔이요' ] },
+  { id: 'pouch', name: '화장품 파우치', cat: 'health', animal: '🦘', descs: [
+    '화장품 넣어 다니는 지퍼 가방이요',
+    '가방 속에 넣는 작은 주머니 주세요',
+    '립스틱이랑 거울 넣어 다니는 파우치요' ] },
+  { id: 'clawclip', name: '집게핀', cat: 'health', animal: '🦀', descs: [
+    '머리를 집어서 올리는 큰 집게요',
+    '머리 대충 틀어 올릴 때 쓰는 핀 주세요',
+    '이빨처럼 생긴 머리 집게요' ] },
+  { id: 'toothpaste', name: '치약', cat: 'health', animal: '🦈', descs: [
+    '이 닦을 때 칫솔에 짜는 거요',
+    '입 냄새 상쾌하게 하는 거 주세요',
+    '양치할 때 쓰는 거요' ] },
+);
+
+
+// 매대 8개: rank = 이 직급이 되면 열린다 (사원 2개로 시작, 진급마다 1개씩)
 const CATEGORIES = [
-  { id: 'skin', name: '스킨케어', img: 'skin' },
-  { id: 'make', name: '메이크업', img: 'makeup' },
-  { id: 'etc',  name: '기타', img: 'etc' },
+  { id: 'skin',      name: '스킨케어',     short: '스킨케어',  img: 'skin',      rank: 0 },
+  { id: 'make',      name: '베이스 메이크업', short: '베이스',  img: 'makeup',    rank: 0 },
+  { id: 'lipeye',    name: '립 · 아이',    short: '립·아이',   img: 'lipeye',    rank: 1 },
+  { id: 'cleansing', name: '클렌징',       short: '클렌징',    img: 'cleansing', rank: 2 },
+  { id: 'body',      name: '선케어 · 바디', short: '선·바디',  img: 'body',      rank: 3 },
+  { id: 'hair',      name: '헤어',         short: '헤어',      img: 'hair',      rank: 4 },
+  { id: 'scent',     name: '향기 · 네일',  short: '향기·네일', img: 'scent',     rank: 5 },
+  { id: 'health',    name: '건강 · 소품',  short: '건강·소품', img: 'health',    rank: 6 },
 ];
 
 // 손님 종류: 참을성(하트 수)과 나올 확률

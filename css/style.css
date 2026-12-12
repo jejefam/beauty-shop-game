@@ -308,6 +308,17 @@ button { color: inherit; }
 
 /* ---------- 매장 ---------- */
 #scr-shop { flex-direction: column; background: var(--ivory) url(../assets/bg/shop_m.jpg) center 35% / cover no-repeat; }
+/* 시간대 배경: 아침 → 오후 → 밤, 겹쳐 두고 천천히 바꾼다 */
+.shop-bg { position: absolute; inset: 0; z-index: 0; background: center 35% / cover no-repeat; opacity: 0; transition: opacity 1.6s ease; pointer-events: none; }
+.shop-bg[data-t="morning"] { background-image: url(../assets/bg/shop_morning.jpg); }
+.shop-bg[data-t="noon"] { background-image: url(../assets/bg/shop_noon.jpg); }
+.shop-bg[data-t="night"] { background-image: url(../assets/bg/shop_night.jpg); }
+.shop-bg.on { opacity: 1; }
+#scr-shop > .topbar, #scr-shop > .shop-body { position: relative; z-index: 1; }
+.tb-time { display: flex; flex-direction: column; align-items: center; line-height: 1.05; }
+.tb-clock { font-size: .82em; color: var(--walnut); font-weight: 900; letter-spacing: -.01em; }
+.tb-left { font-size: .58em; font-weight: 700; color: #8a7466; }
+.tb-left span { font-weight: 900; }
 .topbar {
   flex-shrink: 0; display: flex; align-items: center; justify-content: center; gap: 0;
   height: 56px; padding: 0 12px 0 60px; background: rgba(255,252,247,.94);
@@ -358,9 +369,9 @@ button { color: inherit; }
 .staff-face img { width: 112px; height: 112px; object-fit: contain; display: block; }
 .staff-name { font-size: 15px; font-weight: 700; color: var(--walnut); }
 
-/* 매대 6개 (3 x 2) */
+/* 매대 8개 (4 x 2) */
 .stands {
-  flex: 1; min-width: 0; min-height: 0; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(2, 1fr); gap: 12px;
+  flex: 1; min-width: 0; min-height: 0; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(2, 1fr); gap: 12px;
   padding: 14px; background: rgba(255,252,247,.82); border: 1px solid var(--sand); border-radius: 12px;
   outline: 1px solid rgba(185,149,93,.35); outline-offset: -7px; backdrop-filter: blur(4px);
 }
@@ -376,6 +387,16 @@ button { color: inherit; }
   font-size: 19px; font-weight: 700; color: var(--esp); padding: 2px 14px; border-top: 1px solid var(--gold); border-bottom: 1px solid var(--gold);
   background: var(--cream); white-space: nowrap;
 }
+.stand-pic { position: relative; }
+.stand.locked .stand-pic img { filter: grayscale(.5) opacity(.7); }
+.stand .lock { position: absolute; left: 50%; top: 48%; transform: translate(-50%, -50%); font-style: normal; font-size: 26px; line-height: 1;
+  width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: 50%;
+  background: rgba(90,64,51,.88); box-shadow: 0 0 0 2px var(--gold); filter: grayscale(1) brightness(1.8); }
+.stand.locked .stand-name { color: #8a7466; border-color: var(--sand); }
+.stand-open { font-size: 13px; font-weight: 700; color: var(--walnut); white-space: nowrap; line-height: 1.1; }
+.stand.locked:hover { background: none; border-color: transparent; transform: none; }
+.promo-open { margin: 2px 0 10px; font-weight: 900; color: var(--sage, #6b8a6b); font-size: 18px; }
+.promo-open:empty { display: none; }
 .stand.soon { cursor: default; }
 .stand.soon .stand-pic { opacity: .75; }
 .stand.soon .stand-name { color: #a39385; border-color: var(--sand); font-size: 15px; }
@@ -466,9 +487,11 @@ button { color: inherit; }
   .staff-face img { width: 84px; height: 84px; }
   .staff-name { font-size: 14px; }
 
-  .stands { flex: 0 0 38%; gap: 6px; padding: 8px; }
-  .stand { padding: 4px 2px 6px; gap: 4px; }
-  .stand-name { font-size: 16px; padding: 1px 8px; }
+  .stands { flex: 0 0 34%; gap: 4px 4px; padding: 6px; }
+  .stand { padding: 2px 0 4px; gap: 2px; }
+  .stand-name { font-size: 14px; padding: 0 4px; letter-spacing: -.03em; }
+  .stand-open { font-size: 11px; letter-spacing: -.03em; }
+  .stand .lock { width: 30px; height: 30px; font-size: 18px; }
   .stand.soon .stand-name { font-size: 13px; }
 
   .pop-box { width: 94vw; padding: 12px 10px 10px; }
@@ -667,8 +690,11 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   .cust-bubble { font-size: 17px; line-height: 1.35; padding: 8px 12px; min-height: calc(3 * 1.35em + 18px); }
   .cust-tag { font-size: 13px; } .hearts { font-size: 17px; }
   .staff { width: 96px; } .staff-bubble { font-size: 13px; padding: 5px 7px; } .staff-name { font-size: 12px; }
-  .stands { flex-basis: 44%; gap: 4px; padding: 6px; }
-  .stand { padding: 2px; gap: 2px; }
-  .stand-name { font-size: 14px; padding: 0 6px; }
+  .stands { flex-basis: 40%; gap: 2px; padding: 4px; }
+  .stand { padding: 1px 0; gap: 1px; }
+  .stand-name { font-size: 12px; padding: 0 3px; }
+  .stand-open { font-size: 10px; }
+  .stand .lock { width: 24px; height: 24px; font-size: 14px; }
   .stand.soon .stand-name { font-size: 12px; }
 }
+.slips-wrap { float: right; margin-left: 10px; font-size: 15px; font-weight: 700; color: #ffc2b8; letter-spacing: .02em; }

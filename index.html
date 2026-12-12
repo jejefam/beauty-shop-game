@@ -4,6 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>재인브영</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icon/icon-180.png">
+<link rel="icon" type="image/png" href="assets/icon/icon-192.png">
+<meta name="apple-mobile-web-app-title" content="재인브영">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#5a4033">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=Noto+Sans+KR:wght@500;700;900&display=swap">
@@ -38,7 +44,7 @@
         <button id="btn-start" class="btn big">면접 보러 가기 →</button>
         <button class="btn small btn-rank only-rank">🏆 랭킹 보기</button>
       </div>
-      <p class="maker">만든이 차재재꼬오</p>
+      <p class="maker">만든이 야챠재인</p>
     </div>
   </section>
 
@@ -79,9 +85,10 @@
 
   <!-- 1장. 가게 -->
   <section id="scr-shop" class="screen">
+    <div class="shop-bg on" data-t="morning"></div><div class="shop-bg" data-t="noon"></div><div class="shop-bg" data-t="night"></div>
     <header class="topbar">
       <div class="tb-item tb-day">D<b id="tb-day">1</b></div>
-      <div class="tb-item tb-time"><span class="lb-long">⏰ </span><span id="timer">2:00</span></div>
+      <div class="tb-item tb-time"><b id="clock" class="tb-clock">오전 10:00</b><small class="tb-left">남은 <span id="timer">2:00</span></small></div>
       <div class="tb-item"><span class="lb-long">도와준 손님</span><span class="lb-short">응대</span> <b id="helped">0</b></div>
       <div class="tb-item angry-tb"><span class="lb-long">화난 손님</span><span class="lb-short">화남</span> <b id="angry">0</b>/5</div>
     </header>
@@ -159,7 +166,7 @@
     <div class="dinner-body">
       <div class="coworker">
         <div class="mood-wrap">
-          <div class="mood-label">기분 <span id="mood-num">0</span>%</div>
+          <div class="mood-label">기분 <span id="mood-num">0</span>% <span class="slips-wrap">말실수 <span id="slips">⚪⚪</span></span></div>
           <div class="mood-bar"><div id="mood-fill" class="mood-fill"></div><div class="mood-goal"></div></div>
           <div id="mood-delta" class="mood-delta"></div>
         </div>
@@ -204,6 +211,7 @@
         <h2>임 명 장</h2>
         <p class="promo-who"><span class="pname"></span> 님</p>
         <p class="promo-main">위 사람을 <b id="promo-rank"></b>(으)로 임명합니다.</p>
+        <p id="promo-open" class="promo-open"></p>
         <p class="promo-sub">DAY <span id="promo-day"></span> · 재인브영 대표이사 <span class="seal">印</span></p>
         <button id="btn-promo-ok" class="btn">감사합니다!</button>
       </div>
