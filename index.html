@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>재인브영</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=Noto+Sans+KR:wght@500;700;900&display=swap">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -66,36 +69,43 @@
   <!-- 1장. 가게 -->
   <section id="scr-shop" class="screen">
     <header class="topbar">
-      <div class="tb-item">⏰ <span id="timer">5:00</span></div>
-      <div class="tb-item">😊 도와준 손님 <b id="helped">0</b></div>
-      <div class="tb-item angry-tb">😡 화난 손님 <b id="angry">0</b> / 5</div>
+      <div class="tb-item tb-time">⏰ <span id="timer">5:00</span></div>
+      <div class="tb-item"><span class="lb-long">도와준 손님</span><span class="lb-short">응대</span> <b id="helped">0</b></div>
+      <div class="tb-item angry-tb"><span class="lb-long">화난 손님</span><span class="lb-short">화남</span> <b id="angry">0</b>/5</div>
     </header>
 
     <div class="shop-body">
       <div class="counter">
-        <div class="customer-area">
+        <div id="cust-bubble" class="bubble cust-bubble off"></div>
+        <div class="stage">
           <div id="customer" class="customer hidden">
-            <div id="cust-bubble" class="bubble"></div>
             <div id="cust-face" class="cust-face"></div>
-            <div id="cust-tag" class="cust-tag"></div>
-            <div id="cust-hearts" class="hearts"></div>
+            <div class="cust-meta"><span id="cust-tag" class="cust-tag"></span><span id="cust-hearts" class="hearts"></span></div>
+          </div>
+          <div class="staff">
+            <div id="staff-bubble" class="bubble staff-bubble">필요한 거 있으시면 말씀해주세요~</div>
+            <div class="staff-face"><img id="staff-img" alt="" src="assets/staff/cut/staff_f.png"></div>
+            <div class="staff-name"><span class="pname"></span> 사원</div>
           </div>
         </div>
-        <div class="staff">
-          <div id="staff-bubble" class="bubble staff-bubble">필요한 거 있으시면 말씀해주세요~</div>
-          <div class="staff-face"><img id="staff-img" alt="" src="assets/staff/cut/staff_f.png"></div>
-          <div class="staff-name"><span class="pname"></span> 사원</div>
-        </div>
-        <div class="mascot">🐱 <small>재인브영</small></div>
       </div>
 
-      <div id="shelf" class="shelf"></div>
+      <div id="stands" class="stands"></div>
+    </div>
+
+    <!-- 매대를 누르면 뜨는 상품 팝업 -->
+    <div id="stand-pop" class="pop-back">
+      <div class="pop-box" role="dialog">
+        <div class="pop-head"><h3 id="pop-title"></h3><button id="pop-close" class="pop-close" aria-label="닫기">✕</button></div>
+        <div id="pop-req" class="pop-req"></div>
+        <div id="pop-grid" class="pop-grid"></div>
+      </div>
     </div>
 
     <div id="shop-intro" class="overlay">
       <div class="overlay-box">
         <h2>첫 출근!</h2>
-        <p>손님이 원하는 화장품을 <b>선반에서 찾아 클릭</b>하세요.</p>
+        <p>손님 말을 잘 듣고 <b>매대를 눌러</b> 원하는 화장품을 골라 주세요.</p>
         <p>잘못 고르면 손님의 ❤️가 줄어들어요.<br>❤️가 다 없어지면 손님이 화나서 나가요.</p>
         <p>화난 손님이 <b>5명</b>이 되면 게임 오버!<br><b>5분</b>을 버티면 퇴근이에요.</p>
         <button id="btn-shop-go" class="btn big">영업 시작</button>
@@ -106,9 +116,8 @@
   <!-- 성적표 -->
   <section id="scr-report" class="screen">
     <div class="card">
-      <h2>📋 오늘의 성적표</h2>
-      <p>도와준 손님: <b id="rp-helped"></b>명</p>
-      <p>화나서 나간 손님: <b id="rp-angry"></b>명</p>
+      <div class="card-kicker">재인브영 · 일일 근무 보고</div><h2>오늘의 성적표</h2>
+      <div class="rp-stats"><div><small>응대 완료</small><b id="rp-helped"></b><span>명</span></div><div><small>화난 손님</small><b id="rp-angry"></b><span>명</span></div></div>
       <div id="rp-result" class="rp-result"></div>
       <button id="btn-roulette" class="btn big">퇴근하기 🎡</button>
     </div>

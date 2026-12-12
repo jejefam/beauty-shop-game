@@ -81,9 +81,9 @@ const PRODUCTS = [
 ];
 
 const CATEGORIES = [
-  { id: 'skin', name: '🧴 스킨케어' },
-  { id: 'make', name: '💄 메이크업' },
-  { id: 'etc',  name: '✨ 기타' },
+  { id: 'skin', name: '스킨케어', img: 'skin' },
+  { id: 'make', name: '메이크업', img: 'makeup' },
+  { id: 'etc',  name: '기타', img: 'etc' },
 ];
 
 // 손님 종류: 참을성(하트 수)과 나올 확률

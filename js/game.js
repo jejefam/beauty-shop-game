@@ -139,6 +139,8 @@
   $('#btn-work').addEventListener('click', startShop);
 
   // ---------- 1장. 가게 ----------
+  // 매대 6개: 앞의 3개는 상품 매대, 뒤의 3개는 준비 중 (나중에 채울 자리)
+  const SOON_STANDS = ['soon1', 'soon2', 'soon3'];
   function buildShelf() {
     const items = [];
     for (const p of PRODUCTS) {
@@ -146,18 +148,11 @@
       for (const b of shuffle(BRANDS).slice(0, count)) items.push({ product: p, brand: b });
     }
     state.shelfItems = items;
+    state.catButtons = {};
 
-    const shelf = $('#shelf');
-    shelf.innerHTML = '';
+    // 카테고리별 상품 버튼 (팝업에서 보여 줌, 한 판 동안 순서 고정)
     for (const cat of CATEGORIES) {
-      const sec = document.createElement('div');
-      sec.className = 'shelf-sec';
-      const sign = document.createElement('div');
-      sign.className = 'shelf-sign';
-      sign.textContent = cat.name;
-      const grid = document.createElement('div');
-      grid.className = 'shelf-grid';
-      for (const it of shuffle(items.filter((i) => i.product.cat === cat.id))) {
+      state.catButtons[cat.id] = shuffle(items.filter((i) => i.product.cat === cat.id)).map((it) => {
         const btn = document.createElement('button');
         btn.className = 'item';
         btn.innerHTML = `<img class="prod-img" alt=""><div class="bottle shape-${it.product.id}" hidden><span class="animal"></span></div><div class="brand"></div><div class="pname-sm"></div>`;
@@ -165,7 +160,6 @@
         bottle.style.background = it.brand.color;
         if (it.brand.dark) bottle.classList.add('dark');
         btn.querySelector('.animal').textContent = it.product.animal;
-        // 화장품 그림 (브랜드 색으로 칠한 것). 없으면 임시 병 모양
         const img = btn.querySelector('.prod-img');
         img.onerror = () => { img.remove(); bottle.hidden = false; };
         img.src = `assets/products/${it.product.id}_${String(BRANDS.indexOf(it.brand) + 1).padStart(2, '0')}.png`;
@@ -174,11 +168,42 @@
         btn.querySelector('.pname-sm').textContent = it.product.name;
         btn.addEventListener('click', () => chooseItem(it, btn));
         it.el = btn;
-        grid.appendChild(btn);
-      }
-      sec.append(sign, grid);
-      shelf.appendChild(sec);
+        return btn;
+      });
     }
+
+    const stands = $('#stands');
+    stands.innerHTML = '';
+    const list = [...CATEGORIES.map((c) => ({ ...c, soon: false })), ...SOON_STANDS.map((img) => ({ id: img, name: '준비 중', img, soon: true }))];
+    for (const st of list) {
+      const btn = document.createElement('button');
+      btn.className = 'stand' + (st.soon ? ' soon' : '');
+      btn.innerHTML = `<span class="stand-pic"><img alt="" src="assets/stands/${st.img}.png"></span><span class="stand-name"></span>`;
+      btn.querySelector('img').onerror = function () { this.remove(); };
+      btn.querySelector('.stand-name').textContent = st.name;
+      btn.addEventListener('click', () => {
+        if (st.soon) { staffSay('그 매대는 아직 준비 중이에요!'); btn.classList.remove('shake'); void btn.offsetWidth; btn.classList.add('shake'); return; }
+        openStand(st);
+      });
+      stands.appendChild(btn);
+    }
+  }
+
+  function openStand(cat) {
+    $('#pop-title').textContent = cat.name + ' 매대';
+    $('#pop-req').textContent = state.customer && !state.customer.done ? $('#cust-bubble').textContent : '아직 손님이 없어요. 천천히 둘러보세요.';
+    $('#pop-grid').replaceChildren(...state.catButtons[cat.id]);
+    $('#pop-grid').scrollTop = 0;
+    $('#stand-pop').classList.add('on');
+  }
+  function closeStand() { $('#stand-pop').classList.remove('on'); }
+  $('#stand-pop').addEventListener('click', (e) => { if (e.target.id === 'stand-pop') closeStand(); });
+  $('#pop-close').addEventListener('click', closeStand);
+
+  // 손님 말: 말풍선과 팝업 위쪽 요청 칸을 같이 바꾼다
+  function custSay(text) {
+    $('#cust-bubble').textContent = text;
+    $('#pop-req').textContent = text;
   }
 
   function startShop() {
@@ -188,6 +213,8 @@
     updateTopbar();
     buildShelf();
     $('#customer').className = 'customer hidden';
+    $('#cust-bubble').classList.add('off');
+    closeStand();
     show('#scr-shop');
     $('#shop-intro').classList.add('on');
   }
@@ -287,7 +314,8 @@
     $('#cust-tag').className = 'cust-tag tag-' + type.id;
     renderHearts();
     $('#customer').className = 'customer enter';
-    $('#cust-bubble').textContent = req.text;
+    $('#cust-bubble').classList.remove('off');
+    custSay(req.text);
     staffSay('네! 찾아 드릴게요!');
   }
 
@@ -306,7 +334,8 @@
       c.done = true;
       btn.classList.add('flash-good');
       later(() => btn.classList.remove('flash-good'), 600);
-      $('#cust-bubble').textContent = pick(c.type.thanks);
+      custSay(pick(c.type.thanks));
+      later(closeStand, 650);
       state.helped++;
       updateTopbar();
       customerLeave(false);
@@ -321,7 +350,8 @@
 
     if (c.hearts <= 0) {
       c.done = true;
-      $('#cust-bubble').textContent = '😡 ' + pick(c.type.leave);
+      custSay('😡 ' + pick(c.type.leave));
+      later(closeStand, 900);
       state.angry++;
       updateTopbar();
       if (state.angry >= MAX_ANGRY) { later(gameOver, 1500); return; }
@@ -330,11 +360,11 @@
     }
 
     const why = !rightType ? `이건 ${it.product.name}잖아요!` : '브랜드가 달라요!';
-    $('#cust-bubble').textContent = `${why} ${pick(c.type.wrong)}`;
+    custSay(`${why} ${pick(c.type.wrong)}`);
     // 잠시 뒤 손님이 원하는 걸 다시 말해 줌
     const myCustomer = c;
     later(() => {
-      if (state.customer === myCustomer && !myCustomer.done) $('#cust-bubble').textContent = '(다시) ' + myCustomer.req.text;
+      if (state.customer === myCustomer && !myCustomer.done) custSay('(다시) ' + myCustomer.req.text);
     }, 2200);
   }
 
@@ -343,6 +373,7 @@
       $('#customer').className = 'customer leave' + (angry ? ' angry' : '');
       later(() => {
         $('#customer').className = 'customer hidden';
+        $('#cust-bubble').classList.add('off');
         state.customer = null;
         staffSay(angry ? '(휴... 다음엔 잘해야지)' : '필요한 거 있으시면 말씀해주세요~');
         later(spawnCustomer, 1500 + rand(2500));
@@ -352,16 +383,18 @@
 
   function gameOver() {
     clearTimers();
+    closeStand();
     showEnd('😡', '게임 오버', `화난 손님이 ${MAX_ANGRY}명이나 나갔어요...\n사장님이 ${state.name}님을 부르십니다.\n\n도와준 손님: ${state.helped}명`);
   }
 
   function endShop() {
     clearTimers();
+    closeStand();
     Music.play(null);
     $('#rp-helped').textContent = state.helped;
     $('#rp-angry').textContent = state.angry;
     const bad = state.angry >= BAD_DAY_ANGRY;
-    $('#rp-result').textContent = bad ? '😓 실적 안 좋은 날...' : '⭐ 실적 좋은 날!';
+    $('#rp-result').textContent = bad ? '실적 안 좋은 날' : '실적 좋은 날';
     $('#rp-result').className = 'rp-result ' + (bad ? 'bad' : 'good');
     show('#scr-report');
   }
@@ -378,7 +411,7 @@
     const wheel = $('#wheel');
     wheel.style.transition = 'none';
     wheel.style.transform = 'rotate(0deg)';
-    wheel.style.background = `conic-gradient(#8bd3a5 0deg ${homeDeg}deg, #ff9f6b ${homeDeg}deg 360deg)`;
+    wheel.style.background = `conic-gradient(#c8d5c1 0deg ${homeDeg}deg, #ebd0b5 ${homeDeg}deg 360deg)`;
     placeLabel('#wl-home', homeDeg / 2);
     placeLabel('#wl-dinner', homeDeg + (360 - homeDeg) / 2);
     $('#rl-result').textContent = '';
