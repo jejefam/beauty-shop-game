@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>재인브영</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- 0. 이름 입력 -->
+  <section id="scr-title" class="screen active">
+    <div class="title-box">
+      <div class="tb-kicker">2026 신입사원 공개 채용</div>
+      <div class="logo">재인브영</div>
+      <div class="tb-line"></div>
+      <p class="sub">화장품 가게 신입사원 이야기</p>
+      <div class="label">지원자 사진을 골라 주세요</div>
+      <div class="gender-pick">
+        <button class="g-btn active" data-g="f"><img src="assets/staff/cut/staff_f.png" alt=""><span>여자</span></button>
+        <button class="g-btn" data-g="m"><img src="assets/staff/cut/staff_m.png" alt=""><span>남자</span></button>
+      </div>
+      <label for="name-input">지원자 이름</label>
+      <input id="name-input" maxlength="8" placeholder="예: 김민지" autocomplete="off">
+      <button id="btn-start" class="btn big">면접 보러 가기 →</button>
+      <p class="maker">만든이 차재재꼬오</p>
+    </div>
+  </section>
+
+  <!-- 오프닝 (그림을 이어 붙인 짧은 영상) -->
+  <section id="scr-opening" class="screen">
+    <button id="btn-skip" class="btn small skip">건너뛰기 ⏭</button>
+    <div class="cine">
+      <div id="op-1" class="op-scene">
+        <div class="op-layer"><img class="op-bg" src="assets/opening/s1_hq_sign.jpg" alt=""><img id="walker" class="walker-img" alt=""></div>
+      </div>
+      <div id="op-2" class="op-scene">
+        <div class="op-layer"><img class="op-bg" src="assets/opening/s2_hall_sign.jpg" alt=""></div>
+      </div>
+      <div id="op-3" class="op-scene">
+        <div class="op-layer"><img id="op3-img" class="op-bg" src="assets/opening/s3_interview.jpg" alt=""></div>
+        <div class="paper-close">
+          <div class="pc-title">입사 지원서</div>
+          <div class="pc-row">지원 회사: 재인브영</div>
+          <div class="pc-row">지원자: <b class="pname"></b></div>
+          <div class="pc-lines"></div>
+          <div class="op-stamp">합격</div>
+        </div>
+      </div>
+      <div id="op-sub" class="op-sub"></div>
+    </div>
+
+    <div id="op-4" class="op-scene">
+      <div class="pass-card">
+        <div class="pass-gold"></div>
+        <div class="pass-kicker">재인브영 · 합격 통지</div>
+        <p class="pass-main"><b class="pname"></b>님은 합격하셨습니다.</p>
+        <p class="pass-sub">이제 사원으로 일하십시오.</p>
+        <div class="pass-sign">재인브영 대표이사 <span class="pass-seal">印</span></div>
+        <button id="btn-work" class="btn big pass-btn">출근하기 →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 1장. 가게 -->
+  <section id="scr-shop" class="screen">
+    <header class="topbar">
+      <div class="tb-item">⏰ <span id="timer">5:00</span></div>
+      <div class="tb-item">😊 도와준 손님 <b id="helped">0</b></div>
+      <div class="tb-item angry-tb">😡 화난 손님 <b id="angry">0</b> / 5</div>
+    </header>
+
+    <div class="shop-body">
+      <div class="counter">
+        <div class="customer-area">
+          <div id="customer" class="customer hidden">
+            <div id="cust-bubble" class="bubble"></div>
+            <div id="cust-face" class="cust-face"></div>
+            <div id="cust-tag" class="cust-tag"></div>
+            <div id="cust-hearts" class="hearts"></div>
+          </div>
+        </div>
+        <div class="staff">
+          <div id="staff-bubble" class="bubble staff-bubble">필요한 거 있으시면 말씀해주세요~</div>
+          <div class="staff-face"><img id="staff-img" alt="" src="assets/staff/cut/staff_f.png"></div>
+          <div class="staff-name"><span class="pname"></span> 사원</div>
+        </div>
+        <div class="mascot">🐱 <small>재인브영</small></div>
+      </div>
+
+      <div id="shelf" class="shelf"></div>
+    </div>
+
+    <div id="shop-intro" class="overlay">
+      <div class="overlay-box">
+        <h2>첫 출근!</h2>
+        <p>손님이 원하는 화장품을 <b>선반에서 찾아 클릭</b>하세요.</p>
+        <p>잘못 고르면 손님의 ❤️가 줄어들어요.<br>❤️가 다 없어지면 손님이 화나서 나가요.</p>
+        <p>화난 손님이 <b>5명</b>이 되면 게임 오버!<br><b>5분</b>을 버티면 퇴근이에요.</p>
+        <button id="btn-shop-go" class="btn big">영업 시작</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 성적표 -->
+  <section id="scr-report" class="screen">
+    <div class="card">
+      <h2>📋 오늘의 성적표</h2>
+      <p>도와준 손님: <b id="rp-helped"></b>명</p>
+      <p>화나서 나간 손님: <b id="rp-angry"></b>명</p>
+      <div id="rp-result" class="rp-result"></div>
+      <button id="btn-roulette" class="btn big">퇴근하기 🎡</button>
+    </div>
+  </section>
+
+  <!-- 퇴근 룰렛 -->
+  <section id="scr-roulette" class="screen">
+    <h2 class="rl-title">퇴근 룰렛!</h2>
+    <p id="rl-info" class="rl-info"></p>
+    <div class="wheel-wrap">
+      <div class="pointer">▼</div>
+      <div id="wheel" class="wheel">
+        <span id="wl-home" class="wl-label">🏠 집</span>
+        <span id="wl-dinner" class="wl-label">🍖 회식</span>
+      </div>
+    </div>
+    <button id="btn-spin" class="btn big">돌리기</button>
+    <p id="rl-result" class="rl-result"></p>
+  </section>
+
+  <!-- 2장. 회식 -->
+  <section id="scr-dinner" class="screen">
+    <div class="dinner-sign">🐼 판다 고깃집</div>
+    <div class="dinner-body">
+      <div class="coworker">
+        <div class="mood-wrap">
+          <div class="mood-label">기분 <span id="mood-num">0</span>%</div>
+          <div class="mood-bar"><div id="mood-fill" class="mood-fill"></div><div class="mood-goal"></div></div>
+          <div id="mood-delta" class="mood-delta"></div>
+        </div>
+        <div id="cw-face" class="cw-face">😒</div>
+        <div id="cw-name" class="cw-name"></div>
+      </div>
+      <div id="cw-bubble" class="bubble cw-bubble"></div>
+    </div>
+    <div class="answer-area">
+      <div id="hint" class="hint"></div>
+      <div class="answer-row">
+        <input id="answer" placeholder="여기에 대답을 써 보세요" autocomplete="off" maxlength="60">
+        <button id="btn-answer" class="btn">말하기</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 엔딩 -->
+  <section id="scr-end" class="screen">
+    <div class="card">
+      <div id="end-emoji" class="end-emoji"></div>
+      <h2 id="end-title"></h2>
+      <p id="end-text"></p>
+      <button id="btn-again" class="btn big">다시 하기</button>
+    </div>
+  </section>
+
+</div>
+<button id="btn-sound" class="btn-sound" aria-label="소리 켜기/끄기">🔊</button>
+<script src="js/music.js"></script>
+<script src="js/data.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
